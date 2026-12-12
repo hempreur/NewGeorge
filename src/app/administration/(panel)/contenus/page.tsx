@@ -109,9 +109,9 @@ export default async function ContentPage() {
         <Panel title="Textes du site">
           <ActionForm action={saveTextsAction} className="space-y-4">
             <Field label="Message d'information (bandeau en haut de toutes les pages, vide = masqué)" name="infoMessage" defaultValue={g.infoMessage} />
-            <Field label="Signature (pied de page)" name="tagline" defaultValue={g.tagline} />
+            <Field label="Signature (pied de page, en écriture manuscrite)" name="tagline" defaultValue={g.tagline} />
             <div className="grid gap-4 lg:grid-cols-2">
-              <Field label="Titre d'accueil" name="heroTitle" defaultValue={g.heroTitle} />
+              <Field label="Slogan d'accueil (sous « Bienvenue chez NEW GEORGE'S »)" name="heroTitle" defaultValue={g.heroTitle} />
               <TextArea label="Texte d'accueil" name="heroText" defaultValue={g.heroText} rows={2} />
               <Field label="Titre « présentation »" name="aboutTitle" defaultValue={g.aboutTitle} />
               <TextArea label="Présentation du restaurant" name="aboutText" defaultValue={g.aboutText} rows={5} />

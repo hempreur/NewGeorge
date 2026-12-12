@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { AzulejoTile } from "./Azulejo";
 import { Logo } from "./Logo";
+import { Ornament } from "./Ornament";
+import { Chevron } from "./Icons";
 
 /**
  * Page d'entrée immersive affichée à la première visite.
@@ -43,30 +44,30 @@ export function EntryGate({ logoUrl }: { logoUrl: string | null }) {
         state === "leaving" ? "pointer-events-none opacity-0 [clip-path:inset(50%_0_50%_0)]" : "opacity-100 [clip-path:inset(0_0_0_0)]"
       }`}
     >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/ambiance/salle-flou.webp" alt="" aria-hidden className="absolute inset-0 h-full w-full scale-110 object-cover opacity-70" />
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,.35)_0%,rgba(0,0,0,.8)_55%,#000_100%)]" />
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[120vmin] w-[120vmin] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-60"
-        style={{ background: "radial-gradient(circle, rgba(201,162,74,.16) 0%, rgba(201,162,74,.04) 35%, transparent 65%)" }}
-      />
-      <AzulejoTile
-        animated
-        strokeWidth={0.35}
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[86vmin] w-[86vmin] -translate-x-1/2 -translate-y-1/2 opacity-[.22]"
+        className="pointer-events-none absolute left-1/2 top-[42%] h-[90vmin] w-[90vmin] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        style={{ background: "radial-gradient(circle, rgba(230,201,119,.22) 0%, rgba(201,162,74,.06) 40%, transparent 65%)" }}
       />
       <div className="relative flex flex-col items-center px-6 text-center">
-        <div className="animate-logo-in">
-          <Logo logoUrl={logoUrl} size="xl" />
+        <div className="animate-logo-in drop-shadow-[0_0_40px_rgba(230,201,119,.45)]">
+          <Logo logoUrl={logoUrl} size="xl" animated />
         </div>
-        <p className="mt-6 animate-fade-in font-display text-xl italic text-creme-dim [animation-delay:1.4s] sm:text-2xl">
-          Cuisine portugaise &amp; soirées karaoké
+        <p className="mt-6 animate-fade-in font-script text-4xl text-creme glow-text [animation-delay:1.3s] sm:text-5xl">
+          Une expérience culinaire inoubliable
         </p>
+        <Ornament className="mt-4 animate-fade-in [animation-delay:1.5s]" width="w-72" />
         <button
           ref={btn}
           type="button"
           onClick={enter}
-          className="btn-outline mt-12 animate-fade-in px-14 py-4 text-base tracking-[0.35em] [animation-delay:1.8s]"
+          className="btn-outline mt-8 animate-fade-in px-12 py-4 font-brand text-lg tracking-[0.25em] [animation-delay:1.8s]"
         >
           ENTRER
+          <Chevron className="h-4 w-4" />
         </button>
       </div>
       <button

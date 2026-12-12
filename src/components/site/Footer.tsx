@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Settings } from "@/lib/settings";
 import { Logo } from "./Logo";
-import { AzulejoPattern } from "./Azulejo";
+import { Ornament } from "./Ornament";
 
 export function Footer({ settings, logoUrl }: { settings: Settings; logoUrl: string | null }) {
   const c = settings.contact;
@@ -11,15 +11,20 @@ export function Footer({ settings, logoUrl }: { settings: Settings; logoUrl: str
     { href: c.tiktok, label: "TikTok" },
   ].filter((s) => s.href);
   return (
-    <footer className="relative mt-24 overflow-hidden border-t border-or/25 bg-noir">
-      <AzulejoPattern className="pointer-events-none absolute inset-0" opacity={0.06} size={90} />
+    <footer className="relative mt-24 overflow-hidden border-t border-or/40 bg-gradient-to-b from-[#0d0b07] to-noir">
+      <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-64 w-[60rem] -translate-x-1/2 bg-[radial-gradient(ellipse_at_top,rgba(201,162,74,.16),transparent_70%)]" />
+      <div className="section relative flex flex-col items-center pt-14 text-center">
+        <Ornament width="w-80" />
+        <p className="mt-3 font-brand text-2xl tracking-[0.3em] text-metal">NEW GEORGE&apos;S</p>
+        <p className="mt-1 font-script text-3xl text-creme/90">{settings.general.tagline}</p>
+      </div>
       <div className="section relative grid gap-12 py-16 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
         <div>
           <Logo logoUrl={logoUrl} size="md" />
-          <p className="mt-4 max-w-xs text-sm text-cendre">{settings.general.tagline}</p>
+          <p className="mt-4 max-w-xs text-sm text-cendre">Restaurant franco-portugais &amp; soirées karaoké à Aulnay-sous-Bois.</p>
         </div>
         <div>
-          <h2 className="mb-3 font-display text-xl text-or-clair">Nous trouver</h2>
+          <h2 className="mb-3 font-brand text-sm tracking-[0.2em] text-or-clair">Nous trouver</h2>
           <address className="not-italic text-sm leading-7 text-creme-dim">
             {c.address}
             <br />
@@ -39,7 +44,7 @@ export function Footer({ settings, logoUrl }: { settings: Settings; logoUrl: str
           </address>
         </div>
         <div>
-          <h2 className="mb-3 font-display text-xl text-or-clair">Horaires</h2>
+          <h2 className="mb-3 font-brand text-sm tracking-[0.2em] text-or-clair">Horaires</h2>
           <ul className="space-y-1 text-sm text-creme-dim">
             {c.hours.map((h) => (
               <li key={h.day} className="flex justify-between gap-4">
@@ -50,7 +55,7 @@ export function Footer({ settings, logoUrl }: { settings: Settings; logoUrl: str
           </ul>
         </div>
         <div>
-          <h2 className="mb-3 font-display text-xl text-or-clair">Le site</h2>
+          <h2 className="mb-3 font-brand text-sm tracking-[0.2em] text-or-clair">Le site</h2>
           <ul className="space-y-1.5 text-sm text-creme-dim">
             <li><Link className="hover:text-or-clair" href="/reserver">Réserver</Link></li>
             <li><Link className="hover:text-or-clair" href="/legal/mentions-legales">Mentions légales</Link></li>

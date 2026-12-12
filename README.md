@@ -258,7 +258,8 @@ Les paiements y sont simulés par des **webhooks signés** avec un secret de tes
 Recherches effectuées en décembre 2026. Ce qui a été trouvé et vérifié dans des annuaires publics (PagesJaunes, 118712, Privateaser) est pré-rempli : adresse, accès (T4 L'Abbaye, RER B), karaoké les mercredis, vendredis, samedis et dimanches, horaires publiés, SIRET.
 
 Ce qui reste **à fournir par le restaurant** depuis l'administration :
-- **Logo officiel noir et doré** (Contenus & galerie). Il n'a pas pu être récupéré de façon fiable ni avec une autorisation de réutilisation. Le site affiche le nom en typographie dorée tant qu'il n'est pas téléversé.
+- **Logo officiel** (Contenus & galerie) : tant qu'aucun fichier n'est téléversé, le site affiche l'emblème vectoriel rond avec l'arbre doré, dessiné d'après la maquette fournie par le restaurant.
+- **Photos d'ambiance par défaut** (`public/ambiance/`) : extraites de cette même maquette, qui est une illustration. Remplacez-les par de vraies photos du restaurant (Contenus & galerie) avant l'ouverture, pour ne pas montrer aux clients une salle qui n'est pas la vôtre.
 - **Photographies** de la salle, des plats et des soirées karaoké : uniquement celles dont le restaurant détient les droits.
 - **Téléphone** et **e-mail** (non vérifiables publiquement), liens Facebook et Instagram.
 - **Carte et prix** : aucun plat n'est inventé. Les catégories sont créées, les plats sont à saisir.

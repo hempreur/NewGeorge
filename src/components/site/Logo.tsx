@@ -1,26 +1,24 @@
+import { Emblem } from "./Emblem";
+
 /**
- * Affiche le logo officiel téléversé depuis l'administration.
- * Tant qu'aucun logo n'est fourni, le nom de l'établissement est composé
- * en typographie (ce n'est pas un logo de substitution).
+ * Logo : le fichier officiel téléversé dans l'administration s'il existe,
+ * sinon l'emblème doré vectoriel du site.
  */
 export function Logo({
   logoUrl,
   size = "md",
   className = "",
+  animated,
 }: {
   logoUrl: string | null;
   size?: "sm" | "md" | "xl";
   className?: string;
+  animated?: boolean;
 }) {
-  const h = { sm: "h-10", md: "h-14", xl: "h-40 sm:h-56" }[size];
+  const h = { sm: "h-14 w-14 sm:h-16 sm:w-16", md: "h-28 w-28", xl: "h-72 w-72 sm:h-[26rem] sm:w-[26rem]" }[size];
   if (logoUrl) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={logoUrl} alt="New George's" className={`${h} w-auto object-contain ${className}`} />;
+    return <img src={logoUrl} alt="New George's" className={`${h} object-contain ${className}`} />;
   }
-  const text = { sm: "text-xl", md: "text-2xl", xl: "text-6xl sm:text-8xl" }[size];
-  return (
-    <span className={`font-display font-semibold tracking-[0.12em] text-metal ${text} ${className}`}>
-      NEW GEORGE&apos;S
-    </span>
-  );
+  return <Emblem className={`${h} ${className}`} withRing={size !== "sm"} animated={animated} />;
 }

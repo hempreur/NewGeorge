@@ -5,6 +5,8 @@ import { mediaUrl } from "@/lib/media";
 import { formatEuros, formatTime } from "@/lib/time";
 import { EventDate } from "@/components/site/EventDate";
 import { eventRemaining } from "@/lib/availability";
+import { PageHero } from "@/components/site/PageHero";
+import { Chevron } from "@/components/site/Icons";
 
 export const metadata: Metadata = {
   title: "Événements & soirées karaoké",
@@ -17,24 +19,24 @@ export default async function EventsPage() {
   const events = await upcomingEvents();
   const remaining = await Promise.all(events.map((e) => eventRemaining(e)));
   return (
-    <div className="section pb-10 pt-16">
-      <header className="max-w-2xl">
-        <h1 className="text-6xl sm:text-7xl">Événements</h1>
-        <p className="mt-6 text-lg text-creme-dim">
+    <>
+    <PageHero kicker="Soirées animées" title="Événements">
+        <p>
           Karaoké le mercredi, le vendredi, le samedi et le dimanche, soirées à thème et événements spéciaux.
           Vous préparez un anniversaire, un baptême ou un repas d&apos;entreprise ?{" "}
           <Link href="/contact?sujet=evenement" className="text-or-clair underline underline-offset-4">Parlons-en</Link>.
         </p>
-      </header>
+    </PageHero>
+    <div className="section pb-10">
       {events.length === 0 ? (
-        <p className="mt-16 text-cendre">Aucun événement n&apos;est programmé pour le moment. Revenez bientôt.</p>
+        <p className="mt-4 text-center text-cendre">Aucun événement n&apos;est programmé pour le moment. Revenez bientôt.</p>
       ) : (
-        <ul className="mt-16 space-y-6">
+        <ul className="mt-4 space-y-6">
           {events.map((e, i) => {
             const rem = remaining[i];
             const full = rem === 0;
             return (
-              <li key={e.id} className="grid gap-6 border border-anthracite-line bg-anthracite/30 p-5 transition-colors hover:border-or/40 sm:grid-cols-[auto_1fr_auto] sm:items-center sm:p-7">
+              <li key={e.id} className="card-lux grid gap-6 p-5 transition-shadow hover:shadow-[0_0_40px_-12px_rgba(230,201,119,.55)] sm:grid-cols-[auto_1fr_auto] sm:items-center sm:p-7">
                 <div className="flex items-center gap-5">
                   <EventDate date={e.date} />
                   {e.posterMediaId && (
@@ -61,7 +63,7 @@ export default async function EventsPage() {
                   ) : full ? (
                     <span className="btn border border-anthracite-line text-cendre">Complet</span>
                   ) : null}
-                  <Link href={`/evenements/${e.slug}`} className="btn-outline">Détails</Link>
+                  <Link href={`/evenements/${e.slug}`} className="btn-outline">Détails<Chevron /></Link>
                 </div>
               </li>
             );
@@ -69,5 +71,6 @@ export default async function EventsPage() {
         </ul>
       )}
     </div>
+    </>
   );
 }

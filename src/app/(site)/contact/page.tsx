@@ -3,6 +3,7 @@ import { getSettings } from "@/lib/settings";
 import { issueFormToken } from "@/lib/form-token";
 import { ContactForm } from "@/components/site/ContactForm";
 import { MapEmbed } from "@/components/site/MapEmbed";
+import { PageHero } from "@/components/site/PageHero";
 
 export const metadata: Metadata = {
   title: "Contact & accès",
@@ -20,10 +21,11 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
     { href: c.tiktok, label: "TikTok" },
   ].filter((x) => x.href);
   return (
-    <div className="section pb-10 pt-16">
-      <h1 className="text-6xl sm:text-7xl">Contact</h1>
-      <div className="mt-14 grid gap-16 lg:grid-cols-[1fr_1.5fr]">
-        <div className="space-y-10">
+    <>
+    <PageHero kicker="Au plaisir de vous recevoir" title="Contact" />
+    <div className="section pb-10">
+      <div className="mt-4 grid gap-16 lg:grid-cols-[1fr_1.5fr]">
+        <div className="card-lux space-y-10 self-start p-8">
           <section>
             <h2 className="text-2xl text-or-clair">Adresse</h2>
             <address className="mt-2 not-italic text-lg leading-8">{c.address}<br />{c.postalCode} {c.city}</address>
@@ -70,5 +72,6 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         </div>
       </div>
     </div>
+    </>
   );
 }

@@ -13,12 +13,12 @@ import { inArray } from "drizzle-orm";
 export const DEFAULT_SETTINGS = {
   general: {
     siteName: "NEW GEORGE'S",
-    tagline: "Restaurant franco-portugais & soirées karaoké",
+    tagline: "Bien plus qu'un restaurant… une expérience",
     logoMediaId: null as string | null,
     heroMediaId: null as string | null,
     aboutMediaId: null as string | null,
     karaokeMediaId: null as string | null,
-    heroTitle: "Bienvenue chez New George's",
+    heroTitle: "Une expérience culinaire inoubliable",
     heroText:
       "Une table franco-portugaise généreuse à Aulnay-sous-Bois, et des soirées où toute la salle finit par chanter.",
     aboutTitle: "Une maison franco-portugaise",

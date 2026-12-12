@@ -173,7 +173,7 @@ export function BookingWizard(p: Props) {
                 type="button"
                 aria-pressed={party === n}
                 onClick={() => setParty(n)}
-                className={`h-12 w-12 border text-lg transition-colors ${
+                className={`h-12 w-12 rounded-full border text-lg transition-colors ${
                   party === n ? "border-or bg-or text-noir" : "border-anthracite-line hover:border-or/60"
                 }`}
               >
@@ -209,7 +209,7 @@ export function BookingWizard(p: Props) {
         {!isEvent && !tooMany && (
           <fieldset>
             <legend className="mb-4 font-display text-3xl">Quel jour&nbsp;?</legend>
-            <div className="max-w-md border border-anthracite-line p-4">
+            <div className="card-lux max-w-md p-4">
               <div className="mb-3 flex items-center justify-between">
                 <button type="button" onClick={() => shift(-1)} disabled={!canPrev} className="px-3 py-1 text-or-clair disabled:opacity-30" aria-label="Mois précédent">‹</button>
                 <p className="font-display text-xl capitalize" aria-live="polite">
@@ -233,7 +233,7 @@ export function BookingWizard(p: Props) {
                       }}
                       aria-pressed={date === d}
                       aria-label={`${longDate(d)}${days[d]?.open ? "" : ", indisponible"}`}
-                      className={`aspect-square text-sm transition-colors ${
+                      className={`aspect-square rounded-full text-sm transition-colors ${
                         date === d
                           ? "bg-or text-noir"
                           : days[d]?.open
@@ -277,7 +277,7 @@ export function BookingWizard(p: Props) {
                             type="button"
                             aria-pressed={time === x.time}
                             onClick={() => setTime(x.time)}
-                            className={`min-w-20 border px-4 py-2.5 transition-colors ${
+                            className={`min-w-20 rounded-full border px-4 py-2.5 transition-colors ${
                               time === x.time ? "border-or bg-or text-noir" : "border-anthracite-line hover:border-or/60"
                             }`}
                           >
@@ -327,8 +327,8 @@ export function BookingWizard(p: Props) {
 
       {/* ---- Récapitulatif ---- */}
       <aside className="lg:sticky lg:top-28 lg:self-start">
-        <div className="border border-or/30 bg-anthracite/40 p-6 sm:p-8">
-          <h2 className="font-display text-3xl">Votre réservation</h2>
+        <div className="card-lux p-6 sm:p-8">
+          <h2 className="font-script text-4xl font-normal text-or-pale">Votre réservation</h2>
           <dl className="mt-6 space-y-3 text-[15px]">
             {p.event && (
               <div className="flex justify-between gap-4"><dt className="text-cendre">Événement</dt><dd className="text-right">{p.event.title}</dd></div>

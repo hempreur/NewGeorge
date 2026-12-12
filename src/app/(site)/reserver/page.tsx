@@ -8,6 +8,7 @@ import { eventRemaining } from "@/lib/availability";
 import { computeDeposit } from "@/lib/reservations";
 import { formatDay, formatTime, todayParis } from "@/lib/time";
 import { stripeConfigured } from "@/lib/stripe";
+import { PageHero } from "@/components/site/PageHero";
 
 export const metadata: Metadata = {
   title: "Réserver une table",
@@ -46,11 +47,9 @@ export default async function ReservePage({
   const paymentsDown = depositNeeded && !stripeConfigured();
 
   return (
-    <div className="section pb-10 pt-16">
-      <header className="mb-14 max-w-2xl">
-        <h1 className="text-6xl sm:text-7xl">{event ? "Réserver pour l'événement" : "Réserver une table"}</h1>
-        {event && <p className="mt-4 text-xl text-or-clair">{event.title}</p>}
-      </header>
+    <>
+    <PageHero kicker={event ? event.title : "Votre soirée commence ici"} title={event ? "Réserver pour l'événement" : "Réserver une table"} />
+    <div className="section pb-10 pt-4">
       {!s.booking.enabled || paymentsDown ? (
         <div className="max-w-xl border border-or/30 p-8">
           <p className="text-lg">La réservation en ligne est momentanément indisponible.</p>
@@ -74,5 +73,6 @@ export default async function ReservePage({
         />
       )}
     </div>
+    </>
   );
 }

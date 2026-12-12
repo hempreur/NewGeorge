@@ -3,6 +3,10 @@
 @import "@fontsource/cormorant-garamond/600.css";
 @import "@fontsource/cormorant-garamond/400-italic.css";
 @import "@fontsource-variable/manrope";
+@import "@fontsource/cinzel/500.css";
+@import "@fontsource/cinzel/600.css";
+@import "@fontsource/cinzel/700.css";
+@import "@fontsource/great-vibes/400.css";
 
 @tailwind base;
 @tailwind components;
@@ -57,27 +61,37 @@
     background: linear-gradient(90deg, transparent, #c9a24a 20%, #e6c977 50%, #c9a24a 80%, transparent);
   }
   .btn {
-    @apply relative inline-flex items-center justify-center gap-2 px-7 py-3 text-[15px] font-medium tracking-wide transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply relative inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-[15px] font-medium tracking-wide transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-gold {
     @apply btn text-noir;
     background: var(--gold-metal);
     background-size: 180% 100%;
     background-position: 0% 0;
+    box-shadow: 0 0 0 1px rgba(243, 226, 166, 0.35) inset, 0 6px 24px -10px rgba(230, 201, 119, 0.7);
   }
   .btn-gold:hover:not(:disabled) {
     background-position: 100% 0;
-    box-shadow: 0 0 28px -6px rgba(230, 201, 119, 0.55);
+    box-shadow: 0 0 0 1px rgba(243, 226, 166, 0.6) inset, 0 0 34px -4px rgba(230, 201, 119, 0.65);
   }
   .btn-outline {
-    @apply btn border border-or/70 text-or-clair;
+    @apply btn border border-or/80 bg-noir/40 text-or-pale backdrop-blur-sm;
+    box-shadow: 0 0 18px -6px rgba(230, 201, 119, 0.55), inset 0 0 14px -8px rgba(230, 201, 119, 0.7);
   }
   .btn-outline:hover:not(:disabled) {
-    @apply border-or-clair bg-or/10 text-or-pale;
-    box-shadow: 0 0 24px -8px rgba(230, 201, 119, 0.6), inset 0 0 18px -10px rgba(230, 201, 119, 0.6);
+    @apply border-or-clair bg-or/10 text-creme;
+    box-shadow: 0 0 30px -4px rgba(230, 201, 119, 0.75), inset 0 0 20px -8px rgba(230, 201, 119, 0.9);
+  }
+  .card-lux {
+    @apply relative overflow-hidden rounded-2xl border border-or/40;
+    background: linear-gradient(160deg, rgba(38, 33, 22, 0.85), rgba(10, 10, 10, 0.92) 55%);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), 0 20px 60px -30px rgba(201, 162, 74, 0.45), inset 0 1px 0 rgba(243, 226, 166, 0.12);
+  }
+  .glow-text {
+    text-shadow: 0 0 24px rgba(230, 201, 119, 0.35);
   }
   .field {
-    @apply w-full border border-anthracite-line bg-anthracite px-4 py-3 text-creme placeholder:text-cendre transition-colors focus:border-or focus:outline-none;
+    @apply w-full rounded-lg border border-anthracite-line bg-anthracite px-4 py-3 text-creme placeholder:text-cendre transition-colors focus:border-or focus:outline-none;
   }
   .label {
     @apply mb-1.5 block text-sm text-creme-dim;

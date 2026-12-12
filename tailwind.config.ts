@@ -14,6 +14,8 @@ export default {
       fontFamily: {
         display: ['"Cormorant Garamond"', "Georgia", "serif"],
         sans: ['"Manrope Variable"', "system-ui", "sans-serif"],
+        brand: ["Cinzel", "Georgia", "serif"],
+        script: ['"Great Vibes"', "cursive"],
       },
       maxWidth: { prose: "68ch" },
       keyframes: {

@@ -7,7 +7,7 @@ export function MapEmbed({ query, label }: { query: string; label: string }) {
   const src = `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=16&output=embed`;
   const link = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
   return (
-    <div className="relative aspect-[4/3] w-full overflow-hidden border border-or/25 bg-anthracite sm:aspect-[16/10]">
+    <div className="card-lux relative aspect-[4/3] w-full sm:aspect-[16/10]">
       {load ? (
         <iframe
           title={`Carte : ${label}`}
