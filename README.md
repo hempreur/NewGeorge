@@ -4,6 +4,27 @@ Site du restaurant **New George's** (cuisine franco-portugaise et soirées karao
 
 ---
 
+## Aperçu rapide depuis GitHub (Codespaces)
+
+1. Sur la page du dépôt GitHub, cliquez sur **Code › Codespaces › Create codespace on main**.
+2. Patientez 3 à 5 minutes la première fois : GitHub installe les dépendances, crée la base de données et lance le site.
+3. L'aperçu s'ouvre automatiquement. Sinon, ouvrez l'onglet **Ports** et cliquez sur l'adresse du port **3000**.
+4. Pour l'administration, ajoutez `/administration` à l'adresse : l'assistant de première configuration s'affiche.
+
+Dans l'aperçu, Stripe et les e-mails ne sont pas configurés : l'acompte est désactivé pour pouvoir tester le parcours de réservation. L'adresse de l'aperçu n'est accessible qu'à vous (connecté à GitHub). Pensez à arrêter le codespace après usage (**Code › Codespaces › … › Stop**) pour ne pas consommer votre quota gratuit.
+
+## Mise en ligne depuis GitHub (Render)
+
+Le fichier [`render.yaml`](render.yaml) crée automatiquement le site, la base PostgreSQL et la tâche planifiée :
+
+1. Créez un compte sur <https://render.com> avec votre compte GitHub.
+2. **New › Blueprint**, puis choisissez le dépôt `NewGeorge`.
+3. Renseignez les valeurs demandées : `APP_URL` (par exemple `https://newgeorges.onrender.com`, à remplacer plus tard par votre domaine, et à saisir aussi pour la tâche de maintenance), `SETUP_TOKEN`, les clés Stripe et le SMTP. Choisissez les offres (le plan gratuit de base de données est limité dans le temps : prenez une offre payante pour la production).
+4. Validez. À chaque modification poussée sur `main`, Render redéploie le site.
+5. Ouvrez `/administration` pour la première configuration, puis déclarez le webhook Stripe (section 6).
+
+---
+
 ## Sommaire
 
 1. [Fonctionnalités](#1-fonctionnalités)

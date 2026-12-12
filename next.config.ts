@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const isProd = process.env.NODE_ENV === "production";
+let appHost: string | undefined;
+try {
+  appHost = process.env.APP_URL ? new URL(process.env.APP_URL).host : undefined;
+} catch {}
 
 const csp = [
   "default-src 'self'",
@@ -20,12 +24,17 @@ const csp = [
   .join("; ");
 
 const nextConfig: NextConfig = {
-  output: "standalone",
+  // Build autonome pour l'image Docker uniquement (NEXT_OUTPUT=standalone)
+  output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   poweredByHeader: false,
   reactStrictMode: true,
   serverExternalPackages: ["@node-rs/argon2", "sharp", "pg"],
   experimental: {
-    serverActions: { bodySizeLimit: "12mb" },
+    serverActions: {
+      bodySizeLimit: "12mb",
+      // Derrière un proxy qui réécrit l'hôte (Codespaces…), l'origine publique est autorisée.
+      allowedOrigins: appHost ? [appHost] : undefined,
+    },
   },
   async headers() {
     return [
