@@ -124,7 +124,7 @@ export type NewReservationInput = {
 
 export async function createReservation(
   input: NewReservationInput,
-  ctx: { source: "ONLINE" | "ADMIN"; adminId?: number; status?: ReservationStatus; skipDeposit?: boolean },
+  ctx: { source: "ONLINE" | "ADMIN"; adminId?: number; status?: ReservationStatus; skipDeposit?: boolean; holdMinutes?: number },
 ): Promise<{ reservation: Reservation; manageToken: string; customer: Customer }> {
   const settings = await getSettings();
   const isAdmin = ctx.source === "ADMIN";
@@ -203,7 +203,7 @@ export async function createReservation(
     else if (deposit > 0) status = "PENDING_PAYMENT";
     else status = settings.booking.autoConfirmWithoutDeposit ? "CONFIRMED" : "PENDING_CONFIRMATION";
 
-    const holdMinutes = Math.max(30, settings.booking.holdMinutes);
+    const holdMinutes = Math.min(23 * 60 + 50, Math.max(30, ctx.holdMinutes ?? settings.booking.holdMinutes));
     let reservation: Reservation | undefined;
     for (let attempt = 0; attempt < 5 && !reservation; attempt++) {
       const rows = await tx

@@ -25,7 +25,7 @@ export function parisToDate(day: string, time: string): Date {
   const [y, m, d] = day.split("-").map(Number);
   const [hh, mm] = time.split(":").map(Number);
   const guess = Date.UTC(y!, m! - 1, d!, hh!, mm!);
-  let off = offsetMinutes(new Date(guess));
+  const off = offsetMinutes(new Date(guess));
   let ts = guess - off * 60000;
   const off2 = offsetMinutes(new Date(ts));
   if (off2 !== off) ts = guess - off2 * 60000;
@@ -125,4 +125,17 @@ export function formatDateTime(d: Date): string {
 
 export function formatEuros(cents: number): string {
   return new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(cents / 100);
+}
+
+/** Instant → valeur d'un champ datetime-local, en heure de Paris. */
+export function toParisInput(d: Date | null): string {
+  if (!d) return "";
+  const p = new Intl.DateTimeFormat("sv-SE", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(d);
+  return p.replace(" ", "T");
+}
+
+/** Valeur d'un champ datetime-local (heure de Paris) → instant. */
+export function fromParisInput(v: string): Date | null {
+  const m = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/.exec(v);
+  return m ? parisToDate(m[1]!, m[2]!) : null;
 }
