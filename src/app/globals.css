@@ -1,0 +1,89 @@
+@import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource/cormorant-garamond/400-italic.css";
+@import "@fontsource-variable/manrope";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --gold-metal: linear-gradient(100deg, #8c6a24 0%, #e6c977 28%, #c9a24a 50%, #f3e2a6 68%, #a88331 100%);
+  }
+  html {
+    @apply bg-noir text-creme antialiased;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-sans text-[16px] leading-relaxed;
+  }
+  h1, h2, h3 {
+    @apply font-display font-medium tracking-[0.01em] text-creme;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: #c9a24a; color: #000; }
+  :focus-visible {
+    outline: 2px solid #e6c977;
+    outline-offset: 3px;
+  }
+  input, select, textarea { font: inherit; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  .text-metal {
+    background: var(--gold-metal);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .rule-gold {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #c9a24a 20%, #e6c977 50%, #c9a24a 80%, transparent);
+  }
+  .btn {
+    @apply relative inline-flex items-center justify-center gap-2 px-7 py-3 text-[15px] font-medium tracking-wide transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-gold {
+    @apply btn text-noir;
+    background: var(--gold-metal);
+    background-size: 180% 100%;
+    background-position: 0% 0;
+  }
+  .btn-gold:hover:not(:disabled) {
+    background-position: 100% 0;
+    box-shadow: 0 0 28px -6px rgba(230, 201, 119, 0.55);
+  }
+  .btn-outline {
+    @apply btn border border-or/70 text-or-clair;
+  }
+  .btn-outline:hover:not(:disabled) {
+    @apply border-or-clair bg-or/10 text-or-pale;
+    box-shadow: 0 0 24px -8px rgba(230, 201, 119, 0.6), inset 0 0 18px -10px rgba(230, 201, 119, 0.6);
+  }
+  .field {
+    @apply w-full border border-anthracite-line bg-anthracite px-4 py-3 text-creme placeholder:text-cendre transition-colors focus:border-or focus:outline-none;
+  }
+  .label {
+    @apply mb-1.5 block text-sm text-creme-dim;
+  }
+  .section {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .prose-ng p { @apply mb-4 text-creme-dim; }
+  .prose-ng h2 { @apply mb-3 mt-10 text-2xl; }
+  .prose-ng h3 { @apply mb-2 mt-6 text-xl; }
+  .prose-ng ul { @apply mb-4 list-disc space-y-1 pl-5 text-creme-dim; }
+}
