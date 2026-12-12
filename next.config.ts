@@ -24,6 +24,7 @@ const csp = [
   .join("; ");
 
 const nextConfig: NextConfig = {
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined,
   // Build autonome pour l'image Docker uniquement (NEXT_OUTPUT=standalone)
   output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   poweredByHeader: false,

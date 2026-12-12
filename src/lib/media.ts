@@ -42,7 +42,7 @@ export async function saveUpload(file: File, opts: { alt?: string; maxWidth?: nu
 }
 
 export function mediaUrl(id: string | null | undefined): string | null {
-  return id ? `/media/${id}` : null;
+  return id ? `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/media/${id}` : null;
 }
 
 export async function fileFromForm(form: FormData, name: string): Promise<File | null> {

@@ -9,6 +9,7 @@ import { computeDeposit } from "@/lib/reservations";
 import { formatDay, formatTime, todayParis } from "@/lib/time";
 import { stripeConfigured } from "@/lib/stripe";
 import { PageHero } from "@/components/site/PageHero";
+import { VITRINE } from "@/lib/base-path";
 
 export const metadata: Metadata = {
   title: "Réserver une table",
@@ -50,7 +51,13 @@ export default async function ReservePage({
     <>
     <PageHero kicker={event ? event.title : "Votre soirée commence ici"} title={event ? "Réserver pour l'événement" : "Réserver une table"} />
     <div className="section pb-10 pt-4">
-      {!s.booking.enabled || paymentsDown ? (
+      {VITRINE ? (
+        <div className="card-lux mx-auto max-w-xl p-8 text-center">
+          <p className="font-script text-4xl text-or-pale">Très bientôt</p>
+          <p className="mt-3 text-lg">La réservation en ligne ouvrira avec le lancement officiel du site.</p>
+          <p className="mt-2 text-creme-dim">D&apos;ici là, réservez par téléphone ou directement au restaurant.</p>
+        </div>
+      ) : !s.booking.enabled || paymentsDown ? (
         <div className="max-w-xl border border-or/30 p-8">
           <p className="text-lg">La réservation en ligne est momentanément indisponible.</p>
           <p className="mt-2 text-creme-dim">

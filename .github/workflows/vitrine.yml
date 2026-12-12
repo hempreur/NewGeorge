@@ -1,0 +1,69 @@
+# Vitrine GitHub Pages : construit le site public avec une base temporaire,
+# le fige en pages statiques et le publie sur https://<compte>.github.io/<dépôt>/.
+# Réservation, administration et formulaires ne fonctionnent pas dans la vitrine.
+name: Vitrine GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: newgeorges
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/newgeorges
+      NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+      NEXT_PUBLIC_VITRINE: "1"
+      APP_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run db:migrate && npm run db:seed
+      - run: npm run build
+        env:
+          APP_SECRET: vitrine-github-pages-secret-non-utilise-0123456789
+      - name: Démarrer le serveur et figer les pages
+        env:
+          APP_SECRET: vitrine-github-pages-secret-non-utilise-0123456789
+        run: |
+          npx next start -p 3000 &
+          for i in $(seq 1 30); do curl -sf "http://localhost:3000${NEXT_PUBLIC_BASE_PATH}/" > /dev/null && break; sleep 1; done
+          node scripts/vitrine-snapshot.mjs http://localhost:3000 "${NEXT_PUBLIC_BASE_PATH}" out
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

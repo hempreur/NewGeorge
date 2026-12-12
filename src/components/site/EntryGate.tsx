@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { asset } from "@/lib/base-path";
 import { Logo } from "./Logo";
 import { Ornament } from "./Ornament";
 import { Chevron } from "./Icons";
@@ -22,6 +23,11 @@ export function EntryGate({ logoUrl }: { logoUrl: string | null }) {
   };
 
   useEffect(() => {
+    // Version figée (vitrine) : le HTML contient toujours l'introduction, on la masque si déjà vue.
+    if (state === "shown" && document.cookie.includes("ng_entree=1")) setState("gone");
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
     if (state !== "shown") return;
     document.body.style.overflow = "hidden";
     const t = window.setTimeout(() => btn.current?.focus({ preventScroll: true }), 1800);
@@ -36,7 +42,9 @@ export function EntryGate({ logoUrl }: { logoUrl: string | null }) {
 
   if (state === "gone") return null;
   return (
+    <>
     <div
+      id="ng-gate"
       role="dialog"
       aria-modal="true"
       aria-label="Bienvenue chez New George's"
@@ -45,7 +53,7 @@ export function EntryGate({ logoUrl }: { logoUrl: string | null }) {
       }`}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/ambiance/salle-flou.webp" alt="" aria-hidden className="absolute inset-0 h-full w-full scale-110 object-cover opacity-70" />
+      <img src={asset("/ambiance/salle-flou.webp")} alt="" aria-hidden className="absolute inset-0 h-full w-full scale-110 object-cover opacity-70" />
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,.35)_0%,rgba(0,0,0,.8)_55%,#000_100%)]" />
       <div
         aria-hidden
@@ -78,5 +86,10 @@ export function EntryGate({ logoUrl }: { logoUrl: string | null }) {
         Passer l&apos;introduction
       </button>
     </div>
+    <script
+      // Masque l'introduction avant l'affichage si le visiteur l'a déjà passée.
+      dangerouslySetInnerHTML={{ __html: "if(document.cookie.indexOf('ng_entree=1')>-1){var g=document.getElementById('ng-gate');if(g)g.style.display='none';}" }}
+    />
+    </>
   );
 }

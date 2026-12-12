@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { asset } from "@/lib/base-path";
 import { cookies } from "next/headers";
 import { and, asc, eq } from "drizzle-orm";
 import { db, schema } from "@/db";
@@ -36,8 +37,8 @@ export default async function HomePage() {
   ]);
 
   // Photos téléversées dans l'administration, sinon visuels d'ambiance par défaut.
-  const hero = mediaUrl(g.heroMediaId) ?? "/ambiance/salle.webp";
-  const about = mediaUrl(g.aboutMediaId) ?? "/ambiance/salle.webp";
+  const hero = mediaUrl(g.heroMediaId) ?? asset("/ambiance/salle.webp");
+  const about = mediaUrl(g.aboutMediaId) ?? asset("/ambiance/salle.webp");
   const karaoke = mediaUrl(g.karaokeMediaId);
   const dishImg = featured.find((d) => d.photoMediaId)?.photoMediaId;
   const fullAddress = `${c.address}, ${c.postalCode} ${c.city}`;
@@ -127,7 +128,7 @@ export default async function HomePage() {
           </div>
           <div className="relative min-h-56">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={dishImg ? mediaUrl(dishImg)! : "/ambiance/plat.webp"} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+            <img src={dishImg ? mediaUrl(dishImg)! : asset("/ambiance/plat.webp")} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
             <div className="absolute inset-0 bg-gradient-to-r from-[#1a160e] via-transparent to-transparent sm:from-[#16130c]" />
           </div>
         </Link>
@@ -203,7 +204,7 @@ export default async function HomePage() {
         ) : (
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/ambiance/salle-flou.webp" alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-50" />
+            <img src={asset("/ambiance/salle-flou.webp")} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-50" />
             <div className="absolute inset-0 bg-gradient-to-b from-noir via-noir/40 to-noir" />
           </>
         )}

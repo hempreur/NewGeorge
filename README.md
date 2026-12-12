@@ -13,6 +13,12 @@ Site du restaurant **New George's** (cuisine franco-portugaise et soirées karao
 
 Dans l'aperçu, Stripe et les e-mails ne sont pas configurés : l'acompte est désactivé pour pouvoir tester le parcours de réservation. L'adresse de l'aperçu n'est accessible qu'à vous (connecté à GitHub). Pensez à arrêter le codespace après usage (**Code › Codespaces › … › Stop**) pour ne pas consommer votre quota gratuit.
 
+## Vitrine publique sur GitHub Pages
+
+À chaque modification de la branche `main`, l'action GitHub [`vitrine.yml`](.github/workflows/vitrine.yml) construit le site public avec une base temporaire, le fige en pages statiques et le publie sur **https://hempreur.github.io/NewGeorge/**.
+
+Cette vitrine sert d'aperçu à partager : la réservation, le formulaire de contact et l'administration n'y fonctionnent pas, et elle n'est pas indexée par les moteurs de recherche. Son contenu correspond aux valeurs par défaut du code (textes, photos d'ambiance) : ce que vous saisirez plus tard dans l'administration du vrai site n'y apparaîtra pas.
+
 ## Mise en ligne depuis GitHub (Render)
 
 Le fichier [`render.yaml`](render.yaml) crée automatiquement le site, la base PostgreSQL et la tâche planifiée :

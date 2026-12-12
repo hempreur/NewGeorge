@@ -4,6 +4,7 @@ import { issueFormToken } from "@/lib/form-token";
 import { ContactForm } from "@/components/site/ContactForm";
 import { MapEmbed } from "@/components/site/MapEmbed";
 import { PageHero } from "@/components/site/PageHero";
+import { VITRINE } from "@/lib/base-path";
 
 export const metadata: Metadata = {
   title: "Contact & accès",
@@ -64,10 +65,16 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
           <MapEmbed query={`New George's, ${full}`} label={full} />
           <section>
             <h2 className="mb-6 text-3xl">Écrire au restaurant</h2>
-            <ContactForm
-              token={issueFormToken("contact")}
-              defaultSubject={sp.sujet === "evenement" ? "Organisation d'un événement" : undefined}
-            />
+            {VITRINE ? (
+              <p className="card-lux p-6 text-creme-dim">
+                Le formulaire de contact sera disponible à l&apos;ouverture du site. En attendant, appelez-nous ou passez nous voir.
+              </p>
+            ) : (
+              <ContactForm
+                token={issueFormToken("contact")}
+                defaultSubject={sp.sujet === "evenement" ? "Organisation d'un événement" : undefined}
+              />
+            )}
           </section>
         </div>
       </div>
