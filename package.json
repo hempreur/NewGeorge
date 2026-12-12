@@ -40,12 +40,13 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "tsx scripts/migrate.ts",
-    "db:seed": "tsx scripts/seed.ts",
-    "cron:cleanup": "tsx scripts/cleanup.ts",
+    "db:migrate": "node --env-file-if-exists=.env scripts/migrate.mjs",
+    "db:seed": "node --env-file-if-exists=.env scripts/seed.mjs",
+    "cron:cleanup": "tsx --env-file=.env scripts/cleanup.ts",
     "backup": "bash scripts/backup.sh",
     "restore": "bash scripts/restore.sh",
-    "test": "tsx --test tests/*.test.ts"
+    "admin:reset-setup": "tsx --env-file=.env scripts/reset-setup.ts",
+    "test:e2e": "python3 tests/admin_flow.py && python3 tests/booking_api.py && python3 tests/ui_flow.py"
   },
   "engines": {
     "node": ">=20.9"

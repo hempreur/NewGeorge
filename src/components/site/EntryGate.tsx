@@ -51,7 +51,7 @@ export function EntryGate({ logoUrl }: { logoUrl: string | null }) {
       <AzulejoTile
         animated
         strokeWidth={0.35}
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[86vmin] w-[86vmin] -translate-x-1/2 -translate-y-1/2 opacity-50"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[86vmin] w-[86vmin] -translate-x-1/2 -translate-y-1/2 opacity-[.22]"
       />
       <div className="relative flex flex-col items-center px-6 text-center">
         <div className="animate-logo-in">

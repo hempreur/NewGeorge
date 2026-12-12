@@ -6,7 +6,7 @@ import { regenerateCodeAction } from "./actions";
 
 export function RegenerateCode() {
   const [res, setRes] = useState<{ code: string; username: string } | null>(null);
-  if (res) return <RecoveryCodeSheet code={res.code} username={res.username} onContinue={() => setRes(null)} />;
+  if (res) return <RecoveryCodeSheet code={res.code} username={res.username} onContinue={() => setRes(null)} continueLabel="Terminé" />;
   return (
     <ActionForm action={regenerateCodeAction} className="space-y-4" onDone={(s) => s?.data?.code && setRes({ code: String(s.data.code), username: String(s.data.username) })}>
       <p className="text-sm text-cendre">Génère un nouveau code et invalide immédiatement l&apos;ancien. À faire si le code a été perdu ou vu par un tiers.</p>

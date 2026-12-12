@@ -14,7 +14,7 @@ import {
 export async function POST(req: Request) {
   if (!isSameOrigin(req)) return NextResponse.json({ error: "Origine non autorisée." }, { status: 403 });
   const ip = await getClientIp();
-  if (!(await rateLimit(`resa:${sha256(ip)}`, 8, 3600)))
+  if (!(await rateLimit(`resa:${sha256(ip)}`, 20, 3600)))
     return NextResponse.json(
       { error: "Trop de tentatives de réservation depuis cette connexion. Réessayez plus tard ou appelez-nous." },
       { status: 429 },

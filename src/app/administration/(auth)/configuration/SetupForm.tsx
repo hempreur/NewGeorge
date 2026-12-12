@@ -12,7 +12,7 @@ export function SetupForm({ needsToken }: { needsToken: boolean }) {
     return (
       <>
         <h1 className="mb-2 text-3xl">Votre code de récupération</h1>
-        <RecoveryCodeSheet code={result.code} username={result.username} onContinue={() => router.replace("/administration")} />
+        <RecoveryCodeSheet code={result.code} username={result.username} onContinue={() => router.replace("/administration/connexion")} continueLabel="Se connecter à l'administration" />
       </>
     );
   return (

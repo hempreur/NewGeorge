@@ -5,7 +5,7 @@ import { useState } from "react";
  * Affiche le code de récupération une seule fois (il n'existe qu'en mémoire du navigateur),
  * avec impression et téléchargement PDF générés localement.
  */
-export function RecoveryCodeSheet({ code, username, onContinue }: { code: string; username: string; onContinue: () => void }) {
+export function RecoveryCodeSheet({ code, username, onContinue, continueLabel = "Continuer" }: { code: string; username: string; onContinue: () => void; continueLabel?: string }) {
   const [saved, setSaved] = useState(false);
   const [busy, setBusy] = useState(false);
 
@@ -70,7 +70,7 @@ export function RecoveryCodeSheet({ code, username, onContinue }: { code: string
         J&apos;ai imprimé ou téléchargé ce code et je le conserve en lieu sûr.
       </label>
       <button type="button" className="btn-gold print:hidden" disabled={!saved} onClick={onContinue}>
-        Accéder à l&apos;administration
+        {continueLabel}
       </button>
       <style>{`@media print { body * { visibility: hidden !important; } .print-area, .print-area * { visibility: visible !important; color: #000 !important; } .print-area { position: fixed; top: 40px; left: 40px; right: 40px; border-color: #000 !important; } }`}</style>
     </div>

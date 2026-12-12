@@ -16,7 +16,7 @@ export function RecoveryForm() {
         <p className="mb-6 mt-2 text-sm text-creme-dim">
           L&apos;ancien code de récupération est désormais invalide. Voici votre nouveau code.
         </p>
-        <RecoveryCodeSheet code={result.code} username={result.username} onContinue={() => router.replace("/administration")} />
+        <RecoveryCodeSheet code={result.code} username={result.username} onContinue={() => router.replace("/administration")} continueLabel="Accéder à l'administration" />
       </>
     );
   return (

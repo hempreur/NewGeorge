@@ -79,7 +79,7 @@ export default async function HomePage() {
         )}
         <div className="section relative">
           <div className="max-w-2xl">
-            <Logo logoUrl={logoUrl} size="md" className="mb-8 block" />
+            {logoUrl && <Logo logoUrl={logoUrl} size="md" className="mb-8 block" />}
             <h1 className="text-5xl leading-[1.02] sm:text-7xl">{g.heroTitle}</h1>
             <p className="mt-6 max-w-xl text-lg text-creme-dim">{g.heroText}</p>
             <div className="mt-10 flex flex-wrap gap-4">

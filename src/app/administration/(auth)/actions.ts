@@ -58,7 +58,8 @@ export async function setupAction(_: ActionState, f: FormData): Promise<ActionSt
     return u!;
   });
   if (!created) return { error: "L'installation a déjà été effectuée. Connectez-vous." };
-  await createSession(created.id);
+  // Pas de connexion automatique : le code doit rester affiché jusqu'à ce que
+  // le propriétaire confirme l'avoir conservé, puis il se connecte.
   await audit(created, "Installation initiale : compte propriétaire créé");
   return { ok: "Compte créé.", data: { code, username } };
 }

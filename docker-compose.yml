@@ -1,0 +1,31 @@
+# Déploiement simple sur un serveur (VPS) : application + PostgreSQL.
+# 1) cp .env.example .env et complétez-le (DATABASE_URL est défini ci-dessous)
+# 2) docker compose up -d --build
+# Placez un reverse proxy HTTPS (Caddy, Nginx, Traefik) devant le port 3000.
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: newgeorges
+      POSTGRES_USER: newgeorges
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?définissez POSTGRES_PASSWORD dans .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U newgeorges"]
+      interval: 5s
+      retries: 10
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://newgeorges:${POSTGRES_PASSWORD}@db:5432/newgeorges
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3000:3000"
+volumes:
+  pgdata:

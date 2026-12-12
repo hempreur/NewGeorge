@@ -6,7 +6,7 @@ type Props = { className?: string; animated?: boolean; strokeWidth?: number };
 
 export function AzulejoTile({ className, animated, strokeWidth = 0.6 }: Props) {
   const draw = animated
-    ? { strokeDasharray: 400, strokeDashoffset: 400, animation: "draw 2.6s cubic-bezier(.5,0,.2,1) forwards" }
+    ? { strokeDasharray: 420, strokeDashoffset: 420, animation: "draw 2.6s cubic-bezier(.5,0,.2,1) forwards" }
     : undefined;
   return (
     <svg viewBox="0 0 100 100" className={className} aria-hidden="true" fill="none">
